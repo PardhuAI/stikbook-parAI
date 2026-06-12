@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "./skills/graphify/SKILL.md",
+    "./skills/design-md/SKILL.md",
+    "./skills/gsd/SKILL.md",
+    "./skills/everything-cc/SKILL.md",
+    "./skills/ui-ux-pro-max/SKILL.md"
+  ],
+  "command": {
+    "graphify": {
+      "description": "Build or query a graphify knowledge graph for this project",
+      "template": "Invoke the graphify skill immediately. Pass the full /graphify argument string through unchanged. If no arguments were supplied, treat the target path as '.'. Do not answer from raw files before handing off to the graphify skill."
+    },
+    "gsd-spec": {
+      "description": "Define a milestone goal as a structured spec (GSD Core workflow 1/4)",
+      "template": "Invoke the gsd skill. Run the /gsd-spec workflow: capture goal, non-goals, success criteria, and constraints. Output: SPEC.md in .planning/specs/."
+    },
+    "gsd-plan": {
+      "description": "Plan the phases for a spec (GSD Core workflow 2/4)",
+      "template": "Invoke the gsd skill. Run the /gsd-plan workflow: turn SPEC.md into ordered, independently verifiable phases with explicit dependencies. Output: PLAN.md."
+    },
+    "gsd-execute": {
+      "description": "Execute the current phase (GSD Core workflow 3/4)",
+      "template": "Invoke the gsd skill. Run the /gsd-execute workflow: do the current phase, verify it, then advance. Never start phase N+1 until phase N is verified."
+    },
+    "gsd-audit": {
+      "description": "Review what shipped vs what was planned (GSD Core workflow 4/4)",
+      "template": "Invoke the gsd skill. Run the /gsd-audit workflow: compare SPEC.md and PLAN.md against the actual git history. Output: AUDIT.md scorecard."
+    },
+    "design-ref": {
+      "description": "Pick a DESIGN.md reference for a new page or component",
+      "template": "Invoke the design-md skill. Read the curated top 5 (Apple, Linear, Stripe, Vercel, Notion) from skills/design-md/references/curated-top-5.md, then recommend one based on the current task. Extract tokens; do not copy verbatim."
+    },
+    "ui-review": {
+      "description": "Run a UI/UX quality check against the 7 priority categories",
+      "template": "Invoke the ui-ux-pro-max skill. Run through the priority table: accessibility, touch, performance, style, layout, typography, animation. Report issues by priority."
+    },
+    "ecc-route": {
+      "description": "Check if an ECC specialized agent should handle this task",
+      "template": "Invoke the everything-cc skill. Read skills/everything-cc/references/selected-agents.md. Match the current task to one of the 5 recommended agents. If no match, default to general-purpose code."
+    }
+  }
+}

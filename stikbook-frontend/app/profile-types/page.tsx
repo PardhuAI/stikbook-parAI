@@ -1,11 +1,5 @@
-import ProfileHero from "@/components/sections/ProfileTypes/Hero";
-import ProfileType from "@/components/sections/ProfileTypes/ProfileType";
+import { redirect } from "next/navigation";
 
-export default function Page() {
-  return (
-    <main>
-      <ProfileHero />
-      <ProfileType />
-    </main>
-  );
+export default function ProfileTypesPage() {
+  redirect("/#for-creators");
 }

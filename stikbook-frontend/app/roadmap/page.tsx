@@ -1,13 +1,5 @@
-import HeroSection from "@/components/sections/Roadmap/HeroSection";
-import HowToUseSection from "@/components/sections/Roadmap/HowToUse";
-import UpcomingSection from "@/components/sections/Roadmap/UpcomingSection";
+import { redirect } from "next/navigation";
 
-export default function Page() {
-  return (
-    <main>
-      <HeroSection />
-      <HowToUseSection />
-      <UpcomingSection />
-    </main>
-  );
+export default function RoadmapPage() {
+  redirect("/about#whats-next");
 }

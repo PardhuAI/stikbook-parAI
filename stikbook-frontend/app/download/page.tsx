@@ -1,103 +1,120 @@
-"use client";
+import type { Metadata } from "next";
+import { Apple, Play, QrCode } from "lucide-react";
+import Link from "next/link";
+import { Container } from "@/components/layout/container";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { Button } from "@/components/ui/button";
+import { buildMetadata } from "@/lib/seo";
 
-import { motion } from "framer-motion";
+export const metadata: Metadata = buildMetadata({
+  title: "Download Stikbook",
+  description:
+    "Get Stikbook on the App Store or Google Play. Free to download.",
+  path: "/download",
+});
+
+const APP_STORE_URL =
+  "https://apps.apple.com/in/app/stikbook/id6744709279";
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.stikbookinc.stikbookv2.prod";
+
+const FEATURES = [
+  "Short videos and a feed built around your city",
+  "Earn StikCoins for posting and engaging",
+  "Discover deals from shops near you",
+  "AI moderation on every post",
+];
 
 export default function DownloadPage() {
   return (
-    <>
-      <div className="layer"></div>
+    <Container as="main" className="py-20 md:py-28">
+      <SectionHeading
+        as="h1"
+        align="center"
+        title="Get Stikbook"
+        description="Free to download. Free to post. Built for creators, businesses, and families."
+      />
 
-      <section className="reveal section-white flex flex-col items-center justify-center px-6 py-24 mt-[5%] relative overflow-hidden">
-        <div className="w-full max-w-6xl mx-auto flex items-center">
-          {/* LEFT */}
-          <div className="flex flex-col items-start max-lg:items-center max-lg:text-center">
-            <div className="chip my-4">Available Now</div>
+      <div className="mx-auto mt-12 flex max-w-md flex-col items-center gap-4">
+        <Link
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Download on the App Store"
+          className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-md bg-ink px-6 text-white transition-opacity hover:opacity-90"
+        >
+          <Apple className="h-7 w-7" />
+          <span className="text-left">
+            <span className="block text-[11px] font-normal opacity-80">
+              Download on the
+            </span>
+            <span className="block text-lg font-semibold leading-tight">
+              App Store
+            </span>
+          </span>
+        </Link>
 
-            <h1 className="text-4xl font-heading md:text-6xl font-semibold leading-tight mb-6">
-              <span className="block">Download Stikbook</span>
-              <span className="block text-[var(--text-gradient)]">Today</span>
-            </h1>
+        <Link
+          href={PLAY_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Get it on Google Play"
+          className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-md bg-ink px-6 text-white transition-opacity hover:opacity-90"
+        >
+          <Play className="h-7 w-7" />
+          <span className="text-left">
+            <span className="block text-[11px] font-normal opacity-80">
+              Get it on
+            </span>
+            <span className="block text-lg font-semibold leading-tight">
+              Google Play
+            </span>
+          </span>
+        </Link>
 
-            <p className="animate-fade-up-3 text-[0.95rem] leading-[1.7] text-slate-700 dark:text-white/70  mb-8">
-              Join 50,000+ young creators already sharing, earning, and
-              connecting on the world's
-              <br /> safest social platform. Free to download. Safe by design.
+        <div className="mt-8 flex w-full items-center gap-4 rounded-md border border-border bg-surface p-5">
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-gold-soft text-gold">
+            <QrCode className="h-6 w-6" />
+          </span>
+          <div>
+            <p className="font-heading text-sm font-semibold text-ink">
+              Scan with your phone
             </p>
-
-            <div className="animate-fade-up-4 flex flex-col sm:flex-row items-center gap-4 mb-9">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.stikbookinc.stikbookv2.prod"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-                  alt="Get it on Google Play"
-                  className="h-12"
-                />
-              </a>
-              <a
-                href="https://apps.apple.com/in/app/stikbook/id6744709279"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <img
-                  src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                  alt="Download on the App Store"
-                  className="h-12"
-                />
-              </a>
-            </div>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Opens the right store for your device.
+            </p>
           </div>
-
-          <motion.div
-            className="relative flex items-center justify-center"
-            animate={{
-              y: [0, -20, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            {/* Glow layer */}
-            <motion.div
-              className="w-[60%] h-[60%] blur-3xl opacity-30 rounded-full"
-              animate={{
-                scale: [1, 1.3, 1],
-                opacity: [0.25, 0.4, 0.25],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-
-            {/* Image */}
-            <motion.img
-              src="/assets/download/download.png"
-              alt="User using Stikbook app"
-              className="w-[50%] h-[50%] max-w-md rounded-3xl shadow-2xl object-cover relative z-10"
-              animate={{
-                scale: [1, 1.12, 1],
-                rotate: [0, 2, -2, 0],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              style={{
-                transformPerspective: 1000,
-              }}
-            />
-          </motion.div>
         </div>
-      </section>
-    </>
+      </div>
+
+      <div className="mx-auto mt-16 max-w-md">
+        <h2 className="font-heading text-base font-semibold text-ink">
+          What you&apos;ll get
+        </h2>
+        <ul className="mt-4 space-y-3">
+          {FEATURES.map((f) => (
+            <li key={f} className="flex items-start gap-3 text-sm text-ink">
+              <span
+                aria-hidden="true"
+                className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+              />
+              {f}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-16 text-center">
+        <p className="text-sm text-ink-muted">
+          Trouble installing?{" "}
+          <Link
+            href="mailto:info@stikbook.com"
+            className="text-ink underline-offset-4 hover:underline"
+          >
+            info@stikbook.com
+          </Link>
+        </p>
+      </div>
+    </Container>
   );
 }

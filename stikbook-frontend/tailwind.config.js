@@ -1,35 +1,41 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: ["class", "class"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        ink: "var(--c-ink)",
-        "ink-muted": "var(--c-ink-muted)",
-        "ink-faint": "var(--c-ink-faint)",
-        cream: "var(--c-cream)",
-        "cream-deep": "var(--c-cream-deep)",
-        coral: "#FF6B4A",
-        "coral-light": "var(--c-trust-light)",
-        pink: "#E84B6B",
-        teal: "#2BA5B8",
-        "teal-light": "var(--c-teal-light)",
-        gold: "#FFD93D",
-        "gold-light": "var(--c-accent-light)",
-        "danger-soft": "var(--c-danger-soft)",
+        bg: "var(--bg)",
+        "bg-soft": "var(--bg-soft)",
+        surface: "var(--surface)",
+        ink: "var(--ink)",
+        "ink-muted": "var(--ink-muted)",
+        border: "var(--border)",
+        gold: "var(--gold)",
+        "gold-soft": "var(--gold-soft)",
+        teal: "var(--teal)",
+        "teal-soft": "var(--teal-soft)",
       },
       fontFamily: {
         heading: ["var(--font-heading)"],
         body: ["var(--font-body)"],
       },
       borderRadius: {
-        "2xl": "14px",
-        "3xl": "24px",
+        sm: "6px",
+        md: "12px",
+        lg: "24px",
+        xl: "32px",
+        "2xl": "36px",
+      },
+      maxWidth: {
+        container: "1120px",
+        narrow: "720px",
+      },
+      transitionTimingFunction: {
+        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },
